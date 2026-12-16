@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b56816tgqtwpo"]
+
+[ext_resource type="Script" uid="uid://opiesrxrmpbk" path="res://pipe.gd" id="1_78010"]
+[ext_resource type="Texture2D" uid="uid://b02kfv1krtk75" path="res://assets/pipe.png" id="1_bepn3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bepn3"]
+size = Vector2(78, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78010"]
+size = Vector2(72, 524)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arayy"]
+size = Vector2(78, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1uqvy"]
+size = Vector2(72, 524)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3wvs"]
+size = Vector2(49, 200)
+
+[node name="Pipe" type="Area2D" unique_id=1873099121 groups=["pipes"]]
+script = ExtResource("1_78010")
+
+[node name="Lower" type="Sprite2D" parent="." unique_id=877352255]
+texture = ExtResource("1_bepn3")
+offset = Vector2(0, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1623021315]
+position = Vector2(0, 118)
+shape = SubResource("RectangleShape2D_bepn3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=185436263]
+position = Vector2(0, 398)
+shape = SubResource("RectangleShape2D_78010")
+
+[node name="Upper" type="Sprite2D" parent="." unique_id=1526073182]
+texture = ExtResource("1_bepn3")
+offset = Vector2(0, -380)
+flip_v = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=2024191475]
+position = Vector2(0, -118)
+shape = SubResource("RectangleShape2D_arayy")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=525818203]
+position = Vector2(0, -398)
+shape = SubResource("RectangleShape2D_1uqvy")
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=1780498731]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=713569720]
+position = Vector2(63.5, 0)
+shape = SubResource("RectangleShape2D_i3wvs")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]
